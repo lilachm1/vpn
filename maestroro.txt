@@ -1,0 +1,110 @@
+Step-by-Step Guide
+
+Step 1: Prerequisites
+
+Before starting, make sure you have:
+✅ Maestro installed
+
+in CMD 
+
+# Check if installed
+   maestro --version
+
+✅ ADB (Android Debug Bridge) working
+bash   # Check if installed
+
+   adb version
+
+Step 2: Connect Your Device
+
+adb devices
+```   
+   You should see something like:
+```
+   List of devices attached
+   ABC123XYZ    device
+
+If no device shows or says "unauthorized":
+
+Check your phone screen for a popup asking to allow USB debugging
+Tap "Allow"
+
+
+Step 3: Launch Maestro Studio in a new CMD
+In CMD/Terminal, type:
+maestro studio
+or this 
+C:\maestro\maestro\bin\maestro studio
+
+A browser window will open automatically showing Maestro Studio interface
+Keep the CMD window open - don't close it!
+
+or  
+open browser 
+paste http://localhost:9999
+start working 
+
+
+
+
+Maestro can capture:
+✅ Taps - Button clicks, menu selections
+✅ Text Input - Forms, search bars, login fields
+✅ Swipes - Scrolling, swiping between screens
+✅ App Launch - Opening specific apps
+✅ Assertions - Verify text/elements appear
+✅ Waits - Wait for elements to load
+✅ Back/Home buttons - Navigation actions
+
+
+
+In CMD/Terminal, type:
+Connect phone via USB
+Open CMD/Terminal and check connection:
+adb kill-server
+adb start-server
+adb devices
+
+the test you run in a new CMD not the maestro studio
+first go to the location of the file in cmd 
+then for example - maestro test 01_main_menu_element_display_and_text.yaml 
+
+
+
+Step-by-Step: Run Maestro Test on Specific Device
+Step 1: Set the device as target
+In CMD, type:
+cmdset ANDROID_SERIAL=UP01240500000028
+Press Enter.
+Step 2: Verify the device is set (optional)
+cmdecho %ANDROID_SERIAL%
+You should see: UP01240500000028
+
+
+cmdC:\Users\andre> adb devices
+List of devices attached
+M156202305300000013     device
+UP01240500000028        device
+
+C:\Users\andre> set ANDROID_SERIAL=UP01240500000028
+
+C:\Users\andre> maestro test my-app-test.yaml
+
+הקבצים בפרוייקט איך מריצים
+יש סקריפט בפרוייקט אז
+ב CMD 
+cd - והנתיב של התקיה
+  - Run all from start: run_all_batches.bat
+ואם נכשל זה מפסיק ואז אני ממשיכה להריץ מהמקום שאני רוצה 
+לדוגמא 
+  - Continue from batch 5: run_all_batches.bat 5
+  - Continue from batch 10: run_all_batches.bat 10
+
+ןפה זה כאשר מכשיר אחד רק עם טסטים
+במכשיר השני מחברים אותו למסך שרוצים
+מריצים את הסקריפט עם קלוד והוא מראה את האלמנטים במאסטרו ואז לבנות את הטסט
+
+ - Navigate to any screen on your device UP01240500000018
+  - Run python :  python "C:/Users/andre/Downloads/maestro/parse_hierarchy.py"
+  - I'll show you all the element IDs and text for that screen
+

@@ -1,0 +1,47 @@
+appId: com.unplugged.vpn
+---
+# Test: Cancel Site Selection
+# Description: Verifies that tapping the Cancel button on the site selection screen
+#              returns the user to the home screen without changing the current site selection.
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+- assertVisible: "Disconnected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "com.unplugged.vpn:id/cancel_tv"
+- assertVisible:
+    id: "com.unplugged.vpn:id/rb_wireguard"
+- tapOn:
+    id: "com.unplugged.vpn:id/cancel_tv"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- assertNotVisible:
+    id: "com.unplugged.vpn:id/cancel_tv"
+- stopApp: com.unplugged.vpn
+- pressKey: Home

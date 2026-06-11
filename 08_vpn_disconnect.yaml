@@ -1,0 +1,46 @@
+appId: com.unplugged.vpn
+---
+# Test: Disconnect VPN
+# Description: Verifies that after connecting to VPN, tapping the toggle again disconnects
+#              successfully and the app returns to Disconnected state.
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+    text: "Disconnected"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+    text: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- assertNotVisible: "Connected"
+- stopApp: com.unplugged.vpn
+- pressKey: Home

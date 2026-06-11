@@ -1,0 +1,7 @@
+appId: com.unplugged.vpn
+---
+- stopApp: com.unplugged.vpn
+- stopApp: com.unplugged.account
+- stopApp: com.unplugged.support
+- pressKey: Home
+- waitForAnimationToEnd

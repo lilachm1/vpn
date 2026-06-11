@@ -1,0 +1,47 @@
+appId: com.unplugged.vpn
+---
+# Test: IP Location Shown While Connected
+# Description: Verifies that when VPN is connected, the visible location element
+#              (visible_location_tv) is displayed, showing the current VPN exit location.
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+    text: "Disconnected"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+# Cleanup: disconnect
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- stopApp: com.unplugged.vpn
+- pressKey: Home

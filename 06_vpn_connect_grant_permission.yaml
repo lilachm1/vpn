@@ -1,0 +1,49 @@
+appId: com.unplugged.vpn
+---
+# Test: Connect VPN - Grant Permission and Connect
+# Description: Verifies that after a fresh install (cleared state), when the user taps the VPN
+#              toggle and grants the VPN permission, the app successfully connects and shows
+#              "Connected" state.
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+# Cleanup: disconnect
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- stopApp: com.unplugged.vpn
+- pressKey: Home

@@ -1,0 +1,41 @@
+appId: com.unplugged.vpn
+---
+# Test: App Launch - Onboarding First Start
+# Description: Verifies that when the VPN app is launched for the first time (cleared state),
+#              the onboarding screen is displayed with a "Get Started" button, and after tapping
+#              it the home screen appears in Disconnected state with all expected UI elements.
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- assertVisible:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- assertVisible:
+    id: "com.unplugged.vpn:id/settings_iv"
+- assertVisible:
+    id: "com.unplugged.vpn:id/stats_download_value"
+- assertVisible:
+    id: "com.unplugged.vpn:id/stats_upload_value"
+- stopApp: com.unplugged.vpn
+- pressKey: Home

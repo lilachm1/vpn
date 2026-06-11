@@ -1,0 +1,100 @@
+appId: com.unplugged.vpn
+---
+# Test: Logout Cancel
+# Description: Verifies that when the user initiates a logout from Account Manager
+#              but cancels the confirmation dialog, the session remains active and
+#              the VPN Settings still shows the correct subscription level.
+
+# Pre-condition: Login with premium user
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+# Verify VPN shows Premium
+- stopApp: com.unplugged.account
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/settings_iv"
+- waitForAnimationToEnd
+- assertVisible: "Premium"
+- tapOn:
+    id: "com.unplugged.vpn:id/close_tv"
+- waitForAnimationToEnd
+# Initiate logout in Account Manager but cancel
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+- tapOn: "Logout"
+- waitForAnimationToEnd
+- tapOn: "CANCEL"
+- waitForAnimationToEnd
+# Verify still logged in - VPN should still show Premium
+- stopApp: com.unplugged.account
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/settings_iv"
+- waitForAnimationToEnd
+- assertVisible: "Premium"
+- tapOn:
+    id: "com.unplugged.vpn:id/close_tv"
+# Cleanup: logout
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- stopApp: com.unplugged.account
+- stopApp: com.unplugged.vpn
+- pressKey: Home

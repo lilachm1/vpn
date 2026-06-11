@@ -1,0 +1,42 @@
+appId: com.unplugged.vpn
+---
+# Test: Account Manager Disconnected - Settings Shows Basic
+# Description: Verifies that when no Account Manager session is active (cleared state),
+#              opening VPN Settings shows the subscription level as "Basic".
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+- tapOn:
+    id: "com.unplugged.vpn:id/settings_iv"
+- waitForAnimationToEnd
+- assertVisible: "Settings"
+- assertVisible: "Basic"
+- assertVisible:
+    id: "com.unplugged.vpn:id/subscription_tv"
+- tapOn:
+    id: "com.unplugged.vpn:id/close_tv"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- stopApp: com.unplugged.vpn
+- pressKey: Home
