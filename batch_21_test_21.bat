@@ -1,23 +1,24 @@
-@echo off
+﻿@echo off
 setlocal
 echo ====================================
-echo Running Test 21: Site Selector Disabled While Connected
+echo Running Test 21: Open Source Legals
 echo ====================================
 
 SET "PROJECT_DIR=C:\Automation\vpn_prod"
 SET "REPORT_FILE=%PROJECT_DIR%\test_report.txt"
-SET "YAML_FILE=%PROJECT_DIR%\21_vpn_site_selector_disabled_connected.yaml"
+SET "YAML_FILE=%PROJECT_DIR%\21_vpn_open_source_legals.yaml"
 SET "LOG_BASE=C:\Users\LilachMor\.maestro\tests"
 
+adb shell pm clear com.unplugged.vpn
 call maestro test "%YAML_FILE%"
 SET "TEST_EXIT=%ERRORLEVEL%"
 
 IF "%TEST_EXIT%"=="0" (
-    echo PASSED  Test 21 - Site Selector Disabled While Connected >> "%REPORT_FILE%"
+    echo PASSED  Test 21 - Open Source Legals >> "%REPORT_FILE%"
     GOTO :show_report
 )
 
-echo FAILED  Test 21 - Site Selector Disabled While Connected >> "%REPORT_FILE%"
+echo FAILED  Test 21 - Open Source Legals >> "%REPORT_FILE%"
 
 FOR /F "delims=" %%D IN ('dir /b /ad /o-d "%LOG_BASE%"') DO (
     SET "LATEST_LOG_DIR=%%D"
@@ -28,6 +29,7 @@ powershell -ExecutionPolicy Bypass -File "%PROJECT_DIR%\extract_failure.ps1" ^
     -LogFile "%LOG_BASE%\%LATEST_LOG_DIR%\maestro.log" ^
     -YamlFile "%YAML_FILE%" ^
     -ReportFile "%REPORT_FILE%"
+adb shell pm clear com.unplugged.vpn
 call maestro test "%PROJECT_DIR%\cleanup_after_failure.yaml"
 
 :show_report
@@ -38,4 +40,4 @@ echo ====================================
 type "%REPORT_FILE%"
 echo ====================================
 echo.
-ENDLOCAL & EXIT /B %TEST_EXIT%
+ENDLOCAL ^& EXIT /B %TEST_EXIT%

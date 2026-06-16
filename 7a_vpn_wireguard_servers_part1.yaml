@@ -1,0 +1,289 @@
+﻿appId: com.unplugged.vpn
+---
+# Test: Select and Connect WireGuard Servers - Part 1
+# Servers: Australia Melbourne, Australia Sydney, Brazil Sao Paulo,
+#          Canada Toronto, Finland Helsinki, France Paris
+
+# --- Australia, Melbourne ---
+
+# Lo in Account Manager
+
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- tapOn:
+    text: "ALLOW"
+    optional: true
+- waitForAnimationToEnd
+
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Australia, Melbourne"
+    direction: DOWN
+    speed: 20
+- tapOn: "Australia, Melbourne"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Australia, Melbourne"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: Australia, Melbourne"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- Australia, Sydney ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Australia, Sydney"
+    direction: DOWN
+    speed: 20
+- tapOn: "Australia, Sydney"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Australia, Sydney"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: Australia, Sydney"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- Brazil, Sao Paulo ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Brazil, Sao Paulo"
+    direction: DOWN
+    speed: 20
+- tapOn: "Brazil, Sao Paulo"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Brazil, Sao Paulo"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: Brazil, Sao Paulo"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- Canada, Toronto ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Canada, Toronto"
+    direction: DOWN
+    speed: 20
+- tapOn: "Canada, Toronto"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Canada, Toronto"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: Canada, Toronto"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- Finland, Helsinki ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Finland, Helsinki"
+    direction: DOWN
+    speed: 20
+- tapOn: "Finland, Helsinki"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Finland, Helsinki"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: Finland, Helsinki"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- France, Paris ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "France, Paris"
+    direction: DOWN
+    speed: 20
+- tapOn: "France, Paris"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "France, Paris"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: France, Paris"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+ # Cleanup: logout from Account Manager
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+
+- pressKey: Home

@@ -1,0 +1,157 @@
+﻿appId: com.unplugged.vpn
+---
+# Test: Select and Connect ALL OpenVPN Servers
+# Description: Verifies that every OpenVPN server can be selected and connected.
+#              For each server: open site selector, select OpenVPN, pick the server,
+#              connect, verify Connected state, check VPN notification, then disconnect.
+#              Servers tested: Australia Sydney, France Paris.
+
+# --- Australia, Sydney ---
+
+# Lo in Account Manager
+
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- assertVisible: "Welcome to Unplugged VPN"
+- assertVisible: "Thank you for joining the Unplugged family, hope you enjoy our VPN Service."
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- tapOn:
+    text: "ALLOW"
+    optional: true
+- waitForAnimationToEnd
+
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_openvpn"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Australia, Sydney"
+    direction: DOWN
+- tapOn: "Australia, Sydney"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+    text: "Disconnected"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+- swipe:
+    start: "540, 10"
+    end: "540, 1200"
+- waitForAnimationToEnd
+- assertVisible: "Connected: Australia, Sydney"
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+    text: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- France, Paris ---
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_openvpn"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "France, Paris"
+    direction: DOWN
+- tapOn: "France, Paris"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+    text: "Disconnected"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+- swipe:
+    start: "540, 10"
+    end: "540, 1200"
+- waitForAnimationToEnd
+- assertVisible: "Connected: France, Paris"
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+    text: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+ # Cleanup: logout from Account Manager
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+
+- pressKey: Home

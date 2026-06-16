@@ -1,0 +1,100 @@
+﻿appId: com.unplugged.vpn
+---
+# Test: Auto-Select Site
+# Description: Verifies that the VPN app supports auto-selection, meaning the site selector
+#              wrapper is accessible and the auto-select option is visible or the default
+#              selection is shown when no specific server is manually chosen.
+
+
+# Lo in Account Manager
+
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- assertVisible: "Welcome to Unplugged VPN"
+- assertVisible: "Thank you for joining the Unplugged family, hope you enjoy our VPN Service."
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- tapOn:
+    text: "ALLOW"
+    optional: true
+- waitForAnimationToEnd
+
+- assertVisible: "Disconnected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "com.unplugged.vpn:id/rb_wireguard"
+- assertVisible:
+    id: "com.unplugged.vpn:id/rb_openvpn"
+- assertVisible:
+    id: "com.unplugged.vpn:id/rb_reality"
+# Cancel and verify auto-indication on home screen
+- tapOn:
+    id: "com.unplugged.vpn:id/cancel_tv"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+ # Cleanup: logout from Account Manager
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+
+- pressKey: Home

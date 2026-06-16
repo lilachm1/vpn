@@ -17,196 +17,129 @@ echo ==========================================
 echo.
 
 :batch1
-if %START% gtr 1 goto :batch3
-echo.
-echo [1/32] Test 01: App Launch Onboarding First Start...
-call "%PROJECT_DIR%\batch_01_test_01.bat"
+if %START% gtr 1 goto :batch2
+echo [1/25] Test 1: App Launch Onboarding First Start...
+call "%PROJECT_DIR%\batch_1_test_1.bat"
+
+:batch2
+if %START% gtr 2 goto :batch3
+echo [2/25] Test 2: AM Disconnected Shows Basic...
+call "%PROJECT_DIR%\batch_2_test_2.bat"
 
 :batch3
 if %START% gtr 3 goto :batch4
-echo.
-echo [3/33] Test 03: AM Disconnected Shows Basic...
-call "%PROJECT_DIR%\batch_03_test_03.bat"
+echo [3/25] Test 3: AM Basic User Shows Basic...
+call "%PROJECT_DIR%\batch_3_test_3.bat"
 
 :batch4
 if %START% gtr 4 goto :batch5
-echo.
-echo [4/33] Test 04: AM Basic User Shows Basic...
-call "%PROJECT_DIR%\batch_04_test_04.bat"
+echo [4/25] Test 4: AM Premium User Shows Premium...
+call "%PROJECT_DIR%\batch_4_test_4.bat"
 
 :batch5
 if %START% gtr 5 goto :batch6
-echo.
-echo [5/33] Test 05: AM Premium User Shows Premium...
-call "%PROJECT_DIR%\batch_05_test_05.bat"
+echo [5/25] Test 5: Reconnect After Disconnect...
+call "%PROJECT_DIR%\batch_5_test_5.bat"
 
 :batch6
 if %START% gtr 6 goto :batch7
-echo.
-echo [6/33] Test 06: Connect VPN Grant Permission...
-call "%PROJECT_DIR%\batch_06_test_06.bat"
+echo [6/25] Test 6: Open Site Selection Screen...
+call "%PROJECT_DIR%\batch_6_test_6.bat"
 
 :batch7
 if %START% gtr 7 goto :batch8
-echo.
-echo [7/33] Test 07: Verify Connected State UI...
-call "%PROJECT_DIR%\batch_07_test_07.bat"
+echo [7/25] Test 7: Select Connect ALL WireGuard Servers...
+call "%PROJECT_DIR%\batch_7_test_7.bat"
 
 :batch8
 if %START% gtr 8 goto :batch9
-echo.
-echo [8/33] Test 08: Disconnect VPN...
-call "%PROJECT_DIR%\batch_08_test_08.bat"
+echo [8/25] Test 8: Select Connect ALL OpenVPN Servers...
+call "%PROJECT_DIR%\batch_8_test_8.bat"
 
 :batch9
 if %START% gtr 9 goto :batch10
-echo.
-echo [9/33] Test 09: Reconnect After Disconnect...
-call "%PROJECT_DIR%\batch_09_test_09.bat"
+echo [9/25] Test 9: Select Connect ALL Liberty Mode Servers...
+call "%PROJECT_DIR%\batch_9_test_9.bat"
 
 :batch10
 if %START% gtr 10 goto :batch11
-echo.
-echo [10/33] Test 10: Network Stats Update...
+echo [10/25] Test 10: Auto Select Site...
 call "%PROJECT_DIR%\batch_10_test_10.bat"
 
 :batch11
 if %START% gtr 11 goto :batch12
-echo.
-echo [11/33] Test 11: Connection Timer Increments...
+echo [11/25] Test 11: Cancel Site Selection...
 call "%PROJECT_DIR%\batch_11_test_11.bat"
 
 :batch12
 if %START% gtr 12 goto :batch13
-echo.
-echo [12/33] Test 12: IP Location Shown...
+echo [12/25] Test 12: Protocol Switch Clears Site...
 call "%PROJECT_DIR%\batch_12_test_12.bat"
 
 :batch13
 if %START% gtr 13 goto :batch14
-echo.
-echo [13/33] Test 13: Stats Zero When Disconnected...
+echo [13/25] Test 13: Site Selector Disabled While Connected...
 call "%PROJECT_DIR%\batch_13_test_13.bat"
 
 :batch14
 if %START% gtr 14 goto :batch15
-echo.
-echo [14/33] Test 14: Open Site Selection Screen...
+echo [14/25] Test 14: Change Site Then Reconnect...
 call "%PROJECT_DIR%\batch_14_test_14.bat"
 
 :batch15
 if %START% gtr 15 goto :batch16
-echo.
-echo [15/33] Test 15: Select Connect ALL WireGuard Servers...
+echo [15/25] Test 15: Open Settings...
 call "%PROJECT_DIR%\batch_15_test_15.bat"
 
 :batch16
 if %START% gtr 16 goto :batch17
-echo.
-echo [16/33] Test 16: Select Connect ALL OpenVPN Servers...
+echo [16/25] Test 16: App Version Displayed In Settings...
 call "%PROJECT_DIR%\batch_16_test_16.bat"
 
 :batch17
 if %START% gtr 17 goto :batch18
-echo.
-echo [17/33] Test 17: Select Connect ALL Liberty Mode Servers...
+echo [17/25] Test 17: Check For Updates Up To Date...
 call "%PROJECT_DIR%\batch_17_test_17.bat"
 
 :batch18
 if %START% gtr 18 goto :batch19
-echo.
-echo [18/33] Test 18: Auto Select Site...
+echo [18/25] Test 18: Logout Cancel...
 call "%PROJECT_DIR%\batch_18_test_18.bat"
 
 :batch19
 if %START% gtr 19 goto :batch20
-echo.
-echo [19/33] Test 19: Cancel Site Selection...
+echo [19/25] Test 19: Logout Confirm...
 call "%PROJECT_DIR%\batch_19_test_19.bat"
 
 :batch20
 if %START% gtr 20 goto :batch21
-echo.
-echo [20/33] Test 20: Protocol Switch Clears Site...
+echo [20/25] Test 20: Settings Support Flow...
 call "%PROJECT_DIR%\batch_20_test_20.bat"
 
 :batch21
 if %START% gtr 21 goto :batch22
-echo.
-echo [21/33] Test 21: Site Selector Disabled While Connected...
+echo [21/25] Test 21: Open Source Legals...
 call "%PROJECT_DIR%\batch_21_test_21.bat"
 
 :batch22
 if %START% gtr 22 goto :batch23
-echo.
-echo [22/33] Test 22: Change Site Then Reconnect...
+echo [22/25] Test 22: No Internet Main Screen...
 call "%PROJECT_DIR%\batch_22_test_22.bat"
 
 :batch23
 if %START% gtr 23 goto :batch24
-echo.
-echo [23/33] Test 23: Open Settings...
+echo [23/25] Test 23: No Internet Sites Screen...
 call "%PROJECT_DIR%\batch_23_test_23.bat"
 
 :batch24
 if %START% gtr 24 goto :batch25
-echo.
-echo [24/33] Test 24: App Version Displayed In Settings...
+echo [24/25] Test 24: VPN Permission Denied...
 call "%PROJECT_DIR%\batch_24_test_24.bat"
 
 :batch25
-if %START% gtr 25 goto :batch26
-echo.
-echo [25/33] Test 25: Check For Updates Up To Date...
+if %START% gtr 25 goto :done
+echo [25/25] Test 25: Check For Updates No Network...
 call "%PROJECT_DIR%\batch_25_test_25.bat"
-
-:batch26
-if %START% gtr 26 goto :batch27
-echo.
-echo [26/33] Test 26: Logout Cancel...
-call "%PROJECT_DIR%\batch_26_test_26.bat"
-
-:batch27
-if %START% gtr 27 goto :batch28
-echo.
-echo [27/33] Test 27: Logout Confirm...
-call "%PROJECT_DIR%\batch_27_test_27.bat"
-
-:batch28
-if %START% gtr 28 goto :batch29
-echo.
-echo [28/33] Test 28: Settings Support Flow...
-call "%PROJECT_DIR%\batch_28_test_28.bat"
-
-:batch29
-if %START% gtr 29 goto :batch30
-echo.
-echo [29/33] Test 29: Open Source Legals...
-call "%PROJECT_DIR%\batch_29_test_29.bat"
-
-:batch30
-if %START% gtr 30 goto :batch31
-echo.
-echo [30/33] Test 30: No Internet Main Screen...
-call "%PROJECT_DIR%\batch_30_test_30.bat"
-
-:batch31
-if %START% gtr 31 goto :batch32
-echo.
-echo [31/33] Test 31: No Internet Sites Screen...
-call "%PROJECT_DIR%\batch_31_test_31.bat"
-
-:batch32
-if %START% gtr 32 goto :batch33
-echo.
-echo [32/33] Test 32: VPN Permission Denied...
-call "%PROJECT_DIR%\batch_32_test_32.bat"
-
-:batch33
-if %START% gtr 33 goto :done
-echo.
-echo [33/33] Test 33: Check For Updates No Network...
-call "%PROJECT_DIR%\batch_33_test_33.bat"
 
 :done
 echo.

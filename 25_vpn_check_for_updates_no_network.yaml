@@ -1,0 +1,99 @@
+﻿appId: com.unplugged.vpn
+---
+# Test: Check for Updates - No Network
+# Description: Verifies that when there is no network connectivity, the VPN app still
+#              launches and shows the Settings with the current version. No mandatory
+#              update screen or network error should block the app from functioning.
+# Note: This test runs with airplane mode enabled (set in batch file before running).
+
+
+# Lo in Account Manager
+
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- assertVisible: "Welcome to Unplugged VPN"
+- assertVisible: "Thank you for joining the Unplugged family, hope you enjoy our VPN Service."
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- tapOn:
+    text: "ALLOW"
+    optional: true
+- waitForAnimationToEnd
+
+- assertVisible: "Disconnected"
+# Open settings and verify version is still shown without network
+- tapOn:
+    id: "com.unplugged.vpn:id/settings_iv"
+- waitForAnimationToEnd
+- assertVisible: "Settings"
+- assertVisible:
+    id: "com.unplugged.vpn:id/version_tv"
+- assertVisible: "Version"
+# Verify app is functional (no mandatory update blocking it)
+- assertNotVisible: "mandatory"
+- tapOn:
+    id: "com.unplugged.vpn:id/close_tv"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+ # Cleanup: logout from Account Manager
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+
+- pressKey: Home

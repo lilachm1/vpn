@@ -1,0 +1,253 @@
+﻿appId: com.unplugged.vpn
+---
+# Test: Select and Connect WireGuard Servers - Part 3
+# Servers: Italy Milan, Japan Tokyo, Netherlands Amsterdam, Singapore, South Africa Cape Town
+
+# --- Italy, Milan ---
+
+# Lo in Account Manager
+
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+
+
+# Clear app data via UI
+- pressKey: Home
+- longPressOn: "VPN"
+- waitForAnimationToEnd
+- tapOn: "App Info"
+- waitForAnimationToEnd
+- tapOn: "Storage & cache"
+- waitForAnimationToEnd
+- tapOn: "CLEAR STORAGE"
+- waitForAnimationToEnd
+- tapOn: "DELETE"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+- tapOn:
+    text: "ALLOW"
+    optional: true
+- waitForAnimationToEnd
+
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Italy, Milan"
+    direction: DOWN
+    speed: 20
+- tapOn: "Italy, Milan"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Italy, Milan"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: Italy, Milan"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- Japan, Tokyo ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Japan, Tokyo"
+    direction: DOWN
+    speed: 20
+- tapOn: "Japan, Tokyo"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Japan, Tokyo"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: Japan, Tokyo"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- Netherlands, Amsterdam ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Netherlands, Amsterdam"
+    direction: DOWN
+    speed: 20
+- tapOn: "Netherlands, Amsterdam"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Netherlands, Amsterdam"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: The Netherlands, Amsterdam"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- Singapore ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Singapore"
+    direction: DOWN
+    speed: 20
+- tapOn: "Singapore"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "Singapore"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: Singapore, Singapore"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- South Africa, Cape Town ---
+- tapOn:
+    id: "com.unplugged.vpn:id/select_site_btn"
+- waitForAnimationToEnd
+- assertVisible: "WireGuard"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "South Africa, Cape Town"
+    direction: DOWN
+    speed: 20
+- tapOn: "South Africa, Cape Town"
+- waitForAnimationToEnd
+- tapOn: "Disconnected"
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- assertVisible: "South Africa, Cape Town"
+- assertVisible: "Total Download"
+- assertNotVisible: "0.000 MB"
+- assertVisible: "Total Upload"
+- assertNotVisible: "Connection time: 00:00"
+- assertVisible: "Visible Location: South Africa, Cape Town"
+- waitForAnimationToEnd
+- tapOn: "Connected"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+ # Cleanup: logout from Account Manager
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+
+- pressKey: Home
