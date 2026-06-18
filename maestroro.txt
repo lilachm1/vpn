@@ -100,6 +100,9 @@ cd - והנתיב של התקיה
   - Continue from batch 5: run_all_batches.bat 5
   - Continue from batch 10: run_all_batches.bat 10
 
+וזה אם אני רוצה לבדוק מטסט עד טסט ספיציפי  
+ call batch_10_test_10.bat && call batch_11_test_11.bat && call batch_12_test_12.bat
+
 ןפה זה כאשר מכשיר אחד רק עם טסטים
 במכשיר השני מחברים אותו למסך שרוצים
 מריצים את הסקריפט עם קלוד והוא מראה את האלמנטים במאסטרו ואז לבנות את הטסט

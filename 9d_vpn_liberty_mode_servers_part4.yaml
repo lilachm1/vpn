@@ -1,0 +1,292 @@
+appId: com.unplugged.vpn
+---
+# Test: Select and Connect Liberty Mode Servers - Part 4
+# Servers: UK London, USA Ashburn, USA Atlanta, USA Chicago, USA Dallas
+
+# Ensure logged out first
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+
+# Login Account Manager
+
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+
+
+# Clear app data via UI
+# - pressKey: Home
+# - longPressOn: "VPN"
+# - waitForAnimationToEnd
+# - tapOn: "App Info"
+# - waitForAnimationToEnd
+# - tapOn: "Storage & cache"
+# - waitForAnimationToEnd
+# - tapOn: "CLEAR STORAGE"
+# - waitForAnimationToEnd
+# - tapOn: "DELETE"
+# - waitForAnimationToEnd
+# - pressKey: Back
+# - waitForAnimationToEnd
+# - stopApp: com.unplugged.vpn
+# - pressKey: Home
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
+- assertVisible:
+    text: "Welcome to Unplugged VPN"
+    optional: true
+- assertVisible:
+    text: "Thank you for joining the Unplugged family, hope you enjoy our VPN Service."
+    optional: true
+- tapOn:
+    text: "Get Started"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    text: "ALLOW"
+    optional: true
+- waitForAnimationToEnd
+
+# --- UK, London ---
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "UK, London"
+    direction: DOWN
+- tapOn: "UK, London"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- USA, Ashburn ---
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "USA, Ashburn"
+    direction: DOWN
+- tapOn: "USA, Ashburn"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- USA, Atlanta ---
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "USA, Atlanta"
+    direction: DOWN
+- tapOn: "USA, Atlanta"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- USA, Chicago ---
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "USA, Chicago"
+    direction: DOWN
+- tapOn: "USA, Chicago"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+# --- USA, Dallas ---
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "USA, Dallas"
+    direction: DOWN
+- tapOn: "USA, Dallas"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+
+- stopApp: com.unplugged.vpn
+- pressKey: Home
+
+# Cleanup: logout from Account Manager
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+
+- pressKey: Home

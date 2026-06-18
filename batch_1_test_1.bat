@@ -10,6 +10,7 @@ SET "YAML_FILE=%PROJECT_DIR%\1_vpn_app_launch_onboarding.yaml"
 SET "LOG_BASE=C:\Users\LilachMor\.maestro\tests"
 
 adb shell pm clear com.unplugged.vpn
+adb shell appops set com.unplugged.vpn ESTABLISH_VPN_SERVICE allow
 call maestro test "%YAML_FILE%"
 SET "TEST_EXIT=%ERRORLEVEL%"
 

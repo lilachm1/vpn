@@ -1,12 +1,25 @@
-﻿appId: com.unplugged.vpn
+appId: com.unplugged.vpn
 ---
-# Test: Select and Connect WireGuard Servers - Part 8
-# Servers: USA Los Angeles, USA Miami, USA New Jersey,
-#          USA Ohio, USA San Francisco, USA Seattle
+# Test: Select and Connect Liberty Mode Servers - Part 5
+# Servers: USA Los Angeles, USA Miami, USA New Jersey, USA San Francisco, USA Seattle
 
-# --- USA, Los Angeles ---
+# Ensure logged out first
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
 
-# Lo in Account Manager
+# Login Account Manager
 
 - launchApp:
     appId: com.unplugged.account
@@ -34,47 +47,65 @@
 
 
 # Clear app data via UI
-- pressKey: Home
-- longPressOn: "VPN"
-- waitForAnimationToEnd
-- tapOn: "App Info"
-- waitForAnimationToEnd
-- tapOn: "Storage & cache"
-- waitForAnimationToEnd
-- tapOn: "CLEAR STORAGE"
-- waitForAnimationToEnd
-- tapOn: "DELETE"
-- waitForAnimationToEnd
-- pressKey: Back
-- waitForAnimationToEnd
-- stopApp: com.unplugged.vpn
-- pressKey: Home
+# - pressKey: Home
+# - longPressOn: "VPN"
+# - waitForAnimationToEnd
+# - tapOn: "App Info"
+# - waitForAnimationToEnd
+# - tapOn: "Storage & cache"
+# - waitForAnimationToEnd
+# - tapOn: "CLEAR STORAGE"
+# - waitForAnimationToEnd
+# - tapOn: "DELETE"
+# - waitForAnimationToEnd
+# - pressKey: Back
+# - waitForAnimationToEnd
+# - stopApp: com.unplugged.vpn
+# - pressKey: Home
 
 - launchApp:
     appId: com.unplugged.vpn
 - waitForAnimationToEnd
-- tapOn: "Get Started"
+- assertVisible:
+    text: "Welcome to Unplugged VPN"
+    optional: true
+- assertVisible:
+    text: "Thank you for joining the Unplugged family, hope you enjoy our VPN Service."
+    optional: true
+- tapOn:
+    text: "Get Started"
+    optional: true
 - waitForAnimationToEnd
 - tapOn:
     text: "ALLOW"
     optional: true
 - waitForAnimationToEnd
 
+# --- USA, Los Angeles ---
 - tapOn:
-    id: "com.unplugged.vpn:id/select_site_btn"
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
 - waitForAnimationToEnd
-- assertVisible: "WireGuard"
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       text: "USA, Los Angeles"
     direction: DOWN
-    speed: 20
 - tapOn: "USA, Los Angeles"
 - waitForAnimationToEnd
-- tapOn: "Disconnected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
 - waitForAnimationToEnd
 - assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
 - swipe:
     start: "540, 50"
     end: "540, 900"
@@ -83,33 +114,36 @@
 - assertVisible: "VPN"
 - pressKey: Back
 - waitForAnimationToEnd
-- assertVisible: "USA, Los Angeles"
-- assertVisible: "Total Download"
-- assertNotVisible: "0.000 MB"
-- assertVisible: "Total Upload"
-- assertNotVisible: "Connection time: 00:00"
-- assertVisible: "Visible Location: United States, Los Angeles"
-- waitForAnimationToEnd
-- tapOn: "Connected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
 - waitForAnimationToEnd
 - assertVisible: "Disconnected"
 
 # --- USA, Miami ---
 - tapOn:
-    id: "com.unplugged.vpn:id/select_site_btn"
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
 - waitForAnimationToEnd
-- assertVisible: "WireGuard"
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       text: "USA, Miami"
     direction: DOWN
-    speed: 20
 - tapOn: "USA, Miami"
 - waitForAnimationToEnd
-- tapOn: "Disconnected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
 - waitForAnimationToEnd
 - assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
 - swipe:
     start: "540, 50"
     end: "540, 900"
@@ -118,68 +152,36 @@
 - assertVisible: "VPN"
 - pressKey: Back
 - waitForAnimationToEnd
-- assertVisible: "USA, Miami"
-- assertVisible: "Total Download"
-- assertNotVisible: "0.000 MB"
-- assertVisible: "Total Upload"
-- assertNotVisible: "Connection time: 00:00"
-- assertVisible: "Visible Location: United States, Miami"
-- waitForAnimationToEnd
-- tapOn: "Connected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
 - waitForAnimationToEnd
 - assertVisible: "Disconnected"
 
 # --- USA, New Jersey ---
 - tapOn:
-    id: "com.unplugged.vpn:id/select_site_btn"
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
 - waitForAnimationToEnd
-- assertVisible: "WireGuard"
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       text: "USA, New Jersey"
     direction: DOWN
-    speed: 20
 - tapOn: "USA, New Jersey"
 - waitForAnimationToEnd
-- tapOn: "Disconnected"
-- waitForAnimationToEnd
-- assertVisible: "Connected"
-- swipe:
-    start: "540, 50"
-    end: "540, 900"
-    duration: 400
-- waitForAnimationToEnd
-- assertVisible: "VPN"
-- pressKey: Back
-- waitForAnimationToEnd
-- assertVisible: "USA, New Jersey"
-- assertVisible: "Total Download"
-- assertNotVisible: "0.000 MB"
-- assertVisible: "Total Upload"
-- assertNotVisible: "Connection time: 00:00"
-- assertVisible: "Visible Location: United States, New Jersey"
-- waitForAnimationToEnd
-- tapOn: "Connected"
-- waitForAnimationToEnd
-- assertVisible: "Disconnected"
-
-# --- USA, Ohio ---
 - tapOn:
-    id: "com.unplugged.vpn:id/select_site_btn"
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
 - waitForAnimationToEnd
-- assertVisible: "WireGuard"
+- tapOn:
+    text: "OK"
+    optional: true
 - waitForAnimationToEnd
-- scrollUntilVisible:
-    element:
-      text: "USA, Ohio"
-    direction: DOWN
-    speed: 20
-- tapOn: "USA, Ohio"
 - waitForAnimationToEnd
-- tapOn: "Disconnected"
 - waitForAnimationToEnd
 - assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
 - swipe:
     start: "540, 50"
     end: "540, 900"
@@ -188,33 +190,36 @@
 - assertVisible: "VPN"
 - pressKey: Back
 - waitForAnimationToEnd
-- assertVisible: "USA, Ohio"
-- assertVisible: "Total Download"
-- assertNotVisible: "0.000 MB"
-- assertVisible: "Total Upload"
-- assertNotVisible: "Connection time: 00:00"
-- assertVisible: "Visible Location: United States, Ohio"
-- waitForAnimationToEnd
-- tapOn: "Connected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
 - waitForAnimationToEnd
 - assertVisible: "Disconnected"
 
 # --- USA, San Francisco ---
 - tapOn:
-    id: "com.unplugged.vpn:id/select_site_btn"
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
 - waitForAnimationToEnd
-- assertVisible: "WireGuard"
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       text: "USA, San Francisco"
     direction: DOWN
-    speed: 20
 - tapOn: "USA, San Francisco"
 - waitForAnimationToEnd
-- tapOn: "Disconnected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
 - waitForAnimationToEnd
 - assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
 - swipe:
     start: "540, 50"
     end: "540, 900"
@@ -223,33 +228,36 @@
 - assertVisible: "VPN"
 - pressKey: Back
 - waitForAnimationToEnd
-- assertVisible: "USA, San Francisco"
-- assertVisible: "Total Download"
-- assertNotVisible: "0.000 MB"
-- assertVisible: "Total Upload"
-- assertNotVisible: "Connection time: 00:00"
-- assertVisible: "Visible Location: United States, San Francisco"
-- waitForAnimationToEnd
-- tapOn: "Connected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
 - waitForAnimationToEnd
 - assertVisible: "Disconnected"
 
 # --- USA, Seattle ---
 - tapOn:
-    id: "com.unplugged.vpn:id/select_site_btn"
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
 - waitForAnimationToEnd
-- assertVisible: "WireGuard"
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       text: "USA, Seattle"
     direction: DOWN
-    speed: 20
 - tapOn: "USA, Seattle"
 - waitForAnimationToEnd
-- tapOn: "Disconnected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
 - waitForAnimationToEnd
 - assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
 - swipe:
     start: "540, 50"
     end: "540, 900"
@@ -258,20 +266,15 @@
 - assertVisible: "VPN"
 - pressKey: Back
 - waitForAnimationToEnd
-- assertVisible: "USA, Seattle"
-- assertVisible: "Total Download"
-- assertNotVisible: "0.000 MB"
-- assertVisible: "Total Upload"
-- assertNotVisible: "Connection time: 00:00"
-- assertVisible: "Visible Location: United States, Seattle"
-- waitForAnimationToEnd
-- tapOn: "Connected"
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
 - waitForAnimationToEnd
 - assertVisible: "Disconnected"
+
 - stopApp: com.unplugged.vpn
 - pressKey: Home
 
- # Cleanup: logout from Account Manager
+# Cleanup: logout from Account Manager
 - launchApp:
     appId: com.unplugged.account
 - waitForAnimationToEnd

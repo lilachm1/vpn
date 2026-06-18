@@ -56,6 +56,10 @@
 - assertVisible: "Thank you for joining the Unplugged family, hope you enjoy our VPN Service."
 - tapOn: "Get Started"
 - waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
 - assertVisible: "Disconnected"
 - assertVisible:
     id: "com.unplugged.vpn:id/vpn_toggle_btn"

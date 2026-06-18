@@ -135,9 +135,126 @@ Android VPN confirmation dialog does not always appear.
 | Connection timer | `com.unplugged.vpn:id/connection_time_tv` |
 | Visible location | `com.unplugged.vpn:id/visible_location_tv` |
 
+## Server-Connecting Tests (WireGuard / OpenVPN / Liberty Mode)
+
+### Pattern for each server block
+```yaml
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_site_wrapper"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/rb_reality"   # rb_wireguard / rb_openvpn / rb_reality
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Country, City"
+    direction: DOWN
+- tapOn: "Country, City"
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"   # ID only — never add text: qualifier
+- waitForAnimationToEnd
+- tapOn:
+    text: "OK"
+    optional: true
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- waitForAnimationToEnd
+- assertVisible: "Connected"
+- assertVisible:
+    id: "com.unplugged.vpn:id/visible_location_tv"
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- assertVisible: "VPN"
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+- waitForAnimationToEnd
+- assertVisible: "Disconnected"
+```
+
+Key rules:
+- Toggle tap: **ID only** — never add `text: "Disconnected"` or `text: "Connected"` qualifier
+- Notification: assert `"VPN"` only — never assert dynamic body text like `"Connected: Brazil, Sao Paulo"`
+- Swipe: always `start: "540, 50"` — Y=10 or Y=5 triggers home gesture on UP Phone
+- Liberty Mode needs 3× `waitForAnimationToEnd` after optional OK before asserting Connected (slower protocol)
+- `timeout:` on `assertVisible` is NOT supported in Maestro 2.5.1
+
+### Protocol radio button IDs
+| Protocol | ID |
+|----------|-----|
+| WireGuard | `com.unplugged.vpn:id/rb_wireguard` |
+| OpenVPN | `com.unplugged.vpn:id/rb_openvpn` |
+| Liberty Mode | `com.unplugged.vpn:id/rb_reality` |
+
+### Test files for server connection tests
+- WireGuard: `7a` through `7e` (~5 servers each)
+- OpenVPN: `8_vpn_all_openvpn_servers.yaml`
+- Liberty Mode: `9a` through `9e` (~5 servers each)
+
+### Login / Logout pattern (Account Manager)
+Each server test starts with a logout-first + fresh login block:
+```yaml
+# Ensure logged out first (handles case where previous test failed mid-run)
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- swipe:
+   direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+
+# Login fresh
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
+```
+
+Note: `adb shell pm clear com.unplugged.account` does NOT reset login state — Android AccountManager credentials persist. The logout-first YAML block handles it instead.
+
+### Batch file pattern for server tests
+Each batch file must clear BOTH apps before running:
+```bat
+adb shell pm clear com.unplugged.vpn
+adb shell pm clear com.unplugged.account
+call maestro test "%YAML_FILE%"
+```
+
 ## Known Device Behavior (UP Phone)
 - No Safe Mode available — use `adb pm clear` for state isolation
 - `clearState` Maestro command does NOT work — batch files use `adb shell pm clear com.unplugged.vpn` before each test
 - ALLOW permission dialog rarely appears (already granted in most runs) — always mark optional
 - OK VPN dialog rarely appears — always mark optional
 - Swipe from Y=5 triggers home gesture — use Y=50 to open notification shade
+- ADB connection can drop briefly when device establishes VPN — intermittent, retry the test

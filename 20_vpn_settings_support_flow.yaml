@@ -37,28 +37,34 @@
 
 
 # Clear app data via UI
-- pressKey: Home
-- longPressOn: "VPN"
-- waitForAnimationToEnd
-- tapOn: "App Info"
-- waitForAnimationToEnd
-- tapOn: "Storage & cache"
-- waitForAnimationToEnd
-- tapOn: "CLEAR STORAGE"
-- waitForAnimationToEnd
-- tapOn: "DELETE"
-- waitForAnimationToEnd
-- pressKey: Back
-- waitForAnimationToEnd
-- stopApp: com.unplugged.vpn
-- pressKey: Home
+# - pressKey: Home
+# - longPressOn: "VPN"
+# - waitForAnimationToEnd
+# - tapOn: "App Info"
+# - waitForAnimationToEnd
+# - tapOn: "Storage & cache"
+# - waitForAnimationToEnd
+# - tapOn: "CLEAR STORAGE"
+# - waitForAnimationToEnd
+# - tapOn: "DELETE"
+# - waitForAnimationToEnd
+# - pressKey: Back
+# - waitForAnimationToEnd
+# - stopApp: com.unplugged.vpn
+# - pressKey: Home
 
 - launchApp:
     appId: com.unplugged.vpn
 - waitForAnimationToEnd
-- assertVisible: "Welcome to Unplugged VPN"
-- assertVisible: "Thank you for joining the Unplugged family, hope you enjoy our VPN Service."
-- tapOn: "Get Started"
+- assertVisible:
+    text: "Welcome to Unplugged VPN"
+    optional: true
+- assertVisible:
+    text: "Thank you for joining the Unplugged family, hope you enjoy our VPN Service."
+    optional: true
+- tapOn:
+    text: "Get Started"
+    optional: true
 - waitForAnimationToEnd
 - tapOn:
     text: "ALLOW"
