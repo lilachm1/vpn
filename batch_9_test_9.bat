@@ -1,4 +1,4 @@
-﻿@echo off
+@echo off
 setlocal
 echo ====================================
 echo Running Test 9: Select Connect ALL Liberty Mode Servers
@@ -6,38 +6,26 @@ echo ====================================
 
 SET "PROJECT_DIR=C:\Automation\vpn_prod"
 SET "REPORT_FILE=%PROJECT_DIR%\test_report.txt"
-SET "YAML_FILE=%PROJECT_DIR%\9_vpn_all_liberty_mode_servers.yaml"
-SET "LOG_BASE=C:\Users\LilachMor\.maestro\tests"
+SET "TEST_EXIT=0"
 
-adb shell pm clear com.unplugged.vpn
-call maestro test "%YAML_FILE%"
+call "%PROJECT_DIR%\batch_9a_test_9a.bat"
+SET "TEST_EXIT=%ERRORLEVEL%"
+if %TEST_EXIT% NEQ 0 goto :done
+
+call "%PROJECT_DIR%\batch_9b_test_9b.bat"
+SET "TEST_EXIT=%ERRORLEVEL%"
+if %TEST_EXIT% NEQ 0 goto :done
+
+call "%PROJECT_DIR%\batch_9c_test_9c.bat"
+SET "TEST_EXIT=%ERRORLEVEL%"
+if %TEST_EXIT% NEQ 0 goto :done
+
+call "%PROJECT_DIR%\batch_9d_test_9d.bat"
+SET "TEST_EXIT=%ERRORLEVEL%"
+if %TEST_EXIT% NEQ 0 goto :done
+
+call "%PROJECT_DIR%\batch_9e_test_9e.bat"
 SET "TEST_EXIT=%ERRORLEVEL%"
 
-IF "%TEST_EXIT%"=="0" (
-    echo PASSED  Test 9 - Select Connect ALL Liberty Mode Servers >> "%REPORT_FILE%"
-    GOTO :show_report
-)
-
-echo FAILED  Test 9 - Select Connect ALL Liberty Mode Servers >> "%REPORT_FILE%"
-
-FOR /F "delims=" %%D IN ('dir /b /ad /o-d "%LOG_BASE%"') DO (
-    SET "LATEST_LOG_DIR=%%D"
-    GOTO :found_log
-)
-:found_log
-powershell -ExecutionPolicy Bypass -File "%PROJECT_DIR%\extract_failure.ps1" ^
-    -LogFile "%LOG_BASE%\%LATEST_LOG_DIR%\maestro.log" ^
-    -YamlFile "%YAML_FILE%" ^
-    -ReportFile "%REPORT_FILE%"
-adb shell pm clear com.unplugged.vpn
-call maestro test "%PROJECT_DIR%\cleanup_after_failure.yaml"
-
-:show_report
-echo.
-echo ====================================
-echo Test 9 completed. Current report:
-echo ====================================
-type "%REPORT_FILE%"
-echo ====================================
-echo.
-ENDLOCAL ^& EXIT /B %TEST_EXIT%
+:done
+ENDLOCAL & EXIT /B %TEST_EXIT%

@@ -1,4 +1,4 @@
-﻿@echo off
+@echo off
 setlocal
 echo ====================================
 echo Running Test 11: Cancel Site Selection

@@ -1,0 +1,25 @@
+appId: com.unplugged.account
+---
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Login"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "com.unplugged.account:id/username_input"
+- inputText: "tstupl639"
+- tapOn:
+    id: "com.unplugged.account:id/password_input"
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    id: "com.unplugged.account:id/login_btn"
+- waitForAnimationToEnd
+- tapOn:
+    text: "NO THANKS"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home

@@ -101,7 +101,19 @@ cd - והנתיב של התקיה
   - Continue from batch 10: run_all_batches.bat 10
 
 וזה אם אני רוצה לבדוק מטסט עד טסט ספיציפי  
- call batch_10_test_10.bat && call batch_11_test_11.bat && call batch_12_test_12.bat
+
+● The command to run batch 1 through 9e is:
+ run_all_batches.bat 1 9
+
+  Other examples:
+  run_all_batches.bat        → runs all 19 tests
+  run_all_batches.bat 5      → starts from test 5, runs to end
+  run_all_batches.bat 1 9    → tests 1 through 9 (9e included)
+  run_all_batches.bat 7 9    → WireGuard + OpenVPN + Liberty Mode only
+  run_all_batches.bat 10 19  → tests 10 through end
+
+
+  run_all_batches.bat 1 9
 
 ןפה זה כאשר מכשיר אחד רק עם טסטים
 במכשיר השני מחברים אותו למסך שרוצים

@@ -1,4 +1,4 @@
-﻿@echo off
+@echo off
 setlocal
 echo ====================================
 echo Running Test 3: AM Basic User Shows Basic
