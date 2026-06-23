@@ -5,3 +5,29 @@ appId: com.unplugged.vpn
 - stopApp: com.unplugged.support
 - pressKey: Home
 - waitForAnimationToEnd
+
+- launchApp:
+    appId: com.unplugged.account
+- waitForAnimationToEnd
+- tapOn:
+    text: "Your password"
+    optional: true
+- inputText: "Lilach123!"
+- hideKeyboard
+- tapOn:
+    text: "Continue"
+    optional: true
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+- swipe:
+    direction: UP
+- tapOn:
+    text: "Logout"
+    optional: true
+- tapOn:
+    text: "LOGOUT"
+    optional: true
+- waitForAnimationToEnd
+- stopApp: com.unplugged.account
+- pressKey: Home
