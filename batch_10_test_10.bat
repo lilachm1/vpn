@@ -1,24 +1,25 @@
 @echo off
 setlocal
 echo ====================================
-echo Running Test 10: Auto Select Site
+echo Running Test 10: Open Settings
 echo ====================================
 
 SET "PROJECT_DIR=C:\Automation\vpn_prod"
 SET "REPORT_FILE=%PROJECT_DIR%\test_report.txt"
-SET "YAML_FILE=%PROJECT_DIR%\10_vpn_auto_select_site.yaml"
+SET "YAML_FILE=%PROJECT_DIR%\10_vpn_open_settings.yaml"
 SET "LOG_BASE=C:\Users\LilachMor\.maestro\tests"
 
 adb shell pm clear com.unplugged.vpn
+adb forward tcp:7001 tcp:7001
 call maestro test "%YAML_FILE%"
 SET "TEST_EXIT=%ERRORLEVEL%"
 
 IF "%TEST_EXIT%"=="0" (
-    echo PASSED  Test 10 - Auto Select Site >> "%REPORT_FILE%"
+    echo PASSED  Test 10 - Open Settings >> "%REPORT_FILE%"
     GOTO :show_report
 )
 
-echo FAILED  Test 10 - Auto Select Site >> "%REPORT_FILE%"
+echo FAILED  Test 10 - Open Settings >> "%REPORT_FILE%"
 
 FOR /F "delims=" %%D IN ('dir /b /ad /o-d "%LOG_BASE%"') DO (
     SET "LATEST_LOG_DIR=%%D"

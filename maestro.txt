@@ -102,8 +102,10 @@ cd - והנתיב של התקיה
 
 וזה אם אני רוצה לבדוק מטסט עד טסט ספיציפי  
 
-● The command to run batch 1 through 9e is:
- run_all_batches.bat 1 9
+● The command to run batch 7a through 9e is:
+- run_all_batches.bat 7a 9e → runs 7a through 9e ✓
+ושה שוב טסט בודד 
+│ run_all_batches.bat 8 8   │ Test 8 only        
 
   Other examples:
   run_all_batches.bat        → runs all 19 tests

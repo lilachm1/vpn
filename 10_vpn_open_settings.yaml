@@ -1,9 +1,9 @@
 ﻿appId: com.unplugged.vpn
 ---
-# Test: Settings Open Source Legals - Verify Agreement - Close - Logout
-# Description: Verifies that tapping "Open Source legals" in VPN Settings opens a dialog
-#              displaying the third-party license agreements (Third Party Licenses title),
-#              and tapping OK closes the dialog and returns to the Settings screen.
+# Test: Open Settings
+# Description: Verifies that tapping the Settings icon opens the Settings dialog,
+#              displaying the title "Settings", a Close button, subscription level,
+#              Support link, Open Source legals link, and app version.
 
 
 # Lo in Account Manager
@@ -73,25 +73,28 @@
     id: "com.unplugged.vpn:id/settings_iv"
 - waitForAnimationToEnd
 - assertVisible: "Settings"
-- tapOn:
-    id: "com.unplugged.vpn:id/open_source_tv"
-- waitForAnimationToEnd
-# Verify Open Source Legals dialog content
-- assertVisible: "Third Party Licenses"
-- assertVisible: "Wireguard"
+- assertVisible: "Close"
+- assertVisible: "tstupl639 (Premium)"
+- assertVisible: "Support"
 - assertVisible:
-    id: "android:id/button1"
-    text: "OK"
-# Close dialog
-- tapOn:
-    id: "android:id/button1"
+    id: "com.unplugged.vpn:id/version_tv"
+- tapOn: "tstupl639 (Premium)"
 - waitForAnimationToEnd
-# Should return to VPN Settings dialog
-- assertVisible: "Settings"
-- tapOn:
-    id: "com.unplugged.vpn:id/close_tv"
+- tapOn: "Support"
 - waitForAnimationToEnd
-- assertVisible: "Disconnected"
+- assertVisible: "Support for your\nUP Phone"
+- tapOn: "Get Support"
+- waitForAnimationToEnd
+- pressKey: Back
+- waitForAnimationToEnd
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "Open Source legals"
+- waitForAnimationToEnd
+- assertVisible: "Apache License Version 2.0, January 2004"
+- tapOn: "OK"
+- waitForAnimationToEnd
+- tapOn: "Close"
 - stopApp: com.unplugged.vpn
 - pressKey: Home
 

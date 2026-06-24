@@ -1,24 +1,36 @@
 @echo off
 setlocal
 echo ====================================
-echo Running Test 11: Cancel Site Selection
+echo Running Test 11: No Internet Main Screen
 echo ====================================
 
 SET "PROJECT_DIR=C:\Automation\vpn_prod"
 SET "REPORT_FILE=%PROJECT_DIR%\test_report.txt"
-SET "YAML_FILE=%PROJECT_DIR%\11_vpn_cancel_site_selection.yaml"
+SET "YAML_FILE=%PROJECT_DIR%\11_vpn_no_internet_main_screen.yaml"
 SET "LOG_BASE=C:\Users\LilachMor\.maestro\tests"
 
 adb shell pm clear com.unplugged.vpn
+adb forward tcp:7001 tcp:7001
+
+REM Enable airplane mode before test
+adb shell settings put global airplane_mode_on 1
+adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
+timeout /t 3 /nobreak >nul
+
 call maestro test "%YAML_FILE%"
 SET "TEST_EXIT=%ERRORLEVEL%"
 
+REM Always disable airplane mode after test
+adb shell settings put global airplane_mode_on 0
+adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false
+timeout /t 3 /nobreak >nul
+
 IF "%TEST_EXIT%"=="0" (
-    echo PASSED  Test 11 - Cancel Site Selection >> "%REPORT_FILE%"
+    echo PASSED  Test 11 - No Internet Main Screen >> "%REPORT_FILE%"
     GOTO :show_report
 )
 
-echo FAILED  Test 11 - Cancel Site Selection >> "%REPORT_FILE%"
+echo FAILED  Test 11 - No Internet Main Screen >> "%REPORT_FILE%"
 
 FOR /F "delims=" %%D IN ('dir /b /ad /o-d "%LOG_BASE%"') DO (
     SET "LATEST_LOG_DIR=%%D"
