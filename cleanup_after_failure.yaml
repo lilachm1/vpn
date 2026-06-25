@@ -1,33 +1,50 @@
 appId: com.unplugged.vpn
 ---
 - stopApp: com.unplugged.vpn
-- stopApp: com.unplugged.account
-- stopApp: com.unplugged.support
 - pressKey: Home
 - waitForAnimationToEnd
 
+# Cleanup flow: runs after test failure
+# Navigates device back to a clean state before the next test
+
+- clearState: com.unplugged.account
 - launchApp:
     appId: com.unplugged.account
-- waitForAnimationToEnd
 - tapOn:
-    text: "Your password"
+    text: "ALLOW"
     optional: true
+- waitForAnimationToEnd
+- tapOn: "Your password"
 - inputText: "Lilach123!"
 - hideKeyboard
-- tapOn:
-    text: "Continue"
-    optional: true
+- tapOn: "Continue"
 - waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Your password"
+    commands:
+      - tapOn: "Your password"
+      - eraseText: 10
+      - inputText: "Lilach124!"
+      - hideKeyboard
+      - tapOn: "Continue"
+      - waitForAnimationToEnd
+
+# Logout
 - swipe:
     direction: UP
 - swipe:
     direction: UP
-- tapOn:
-    text: "Logout"
-    optional: true
-- tapOn:
-    text: "LOGOUT"
-    optional: true
+- tapOn: "Logout"
+
+# Logout popup verification
+- assertVisible: "Logout Account"
+- assertVisible: "Are you sure you want to log out? Logging out will sign you out from all apps in the Unplugged suite."
+
+- tapOn: "Logout"
+
+# Wait for logout to complete
 - waitForAnimationToEnd
 - stopApp: com.unplugged.account
 - pressKey: Home
+- waitForAnimationToEnd
