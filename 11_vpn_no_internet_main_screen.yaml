@@ -1,11 +1,11 @@
-﻿appId: com.unplugged.vpn
+appId: com.unplugged.vpn
 ---
 # Test: No Internet - Main Screen
 # Description: Verifies the VPN app behavior on the main screen when there is no internet
-#              connectivity. The app should launch and show the home screen in Disconnected
-#              state. When the user attempts to connect, an appropriate error or indication
-#              should appear.
-# Note: This test runs with airplane mode enabled (set in batch file before running).
+#              connectivity. Enables airplane mode via quick settings, verifies the app shows
+#              Disconnected state and unable to find location. Opens site selector and verifies
+#              statistics wrapper. Then cancels airplane mode and verifies the VPN connects
+#              and works again successfully.
 
 
 # Lo in Account Manager
@@ -34,23 +34,15 @@
 - stopApp: com.unplugged.account
 - pressKey: Home
 
-
-# Clear app data via UI
-# - pressKey: Home
-# - longPressOn: "VPN"
-# - waitForAnimationToEnd
-# - tapOn: "App Info"
-# - waitForAnimationToEnd
-# - tapOn: "Storage & cache"
-# - waitForAnimationToEnd
-# - tapOn: "CLEAR STORAGE"
-# - waitForAnimationToEnd
-# - tapOn: "DELETE"
-# - waitForAnimationToEnd
-# - pressKey: Back
-# - waitForAnimationToEnd
-# - stopApp: com.unplugged.vpn
-# - pressKey: Home
+# Enable Airplane mode
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- tapOn: "Airplane mode"
+- waitForAnimationToEnd
+- tapOn: "Home"
 
 - launchApp:
     appId: com.unplugged.vpn
@@ -72,22 +64,42 @@
 
 # Verify home screen shows even without internet
 - assertVisible: "Disconnected"
-- assertVisible:
-    id: "com.unplugged.vpn:id/vpn_toggle_btn"
-- assertVisible:
+- assertVisible: "Visible Location: Unable to find location"
+
+# Open site selector - verify statistics wrapper visible
+- tapOn:
     id: "com.unplugged.vpn:id/vpn_site_wrapper"
-# Attempt to connect - should fail or show error (no internet)
+- waitForAnimationToEnd
+- assertVisible:
+    id: "com.unplugged.vpn:id/statistics_wrapper"
+- tapOn: "Cancel"
+- waitForAnimationToEnd
+
+# Disable Airplane mode
+- swipe:
+    start: "540, 50"
+    end: "540, 900"
+    duration: 400
+- waitForAnimationToEnd
+- tapOn: "Airplane mode"
+- waitForAnimationToEnd
+- pressKey: Home
+- waitForAnimationToEnd
+
+- launchApp:
+    appId: com.unplugged.vpn
+- waitForAnimationToEnd
 - tapOn:
     id: "com.unplugged.vpn:id/vpn_toggle_btn"
-    text: "Disconnected"
 - waitForAnimationToEnd
 - tapOn:
     text: "OK"
     optional: true
 - waitForAnimationToEnd
-# Should remain in Disconnected state or show error
+- assertVisible: "Connected"
 - assertVisible:
-    id: "com.unplugged.vpn:id/vpn_toggle_btn"
+    id: "com.unplugged.vpn:id/visible_location_tv"
+
 - stopApp: com.unplugged.vpn
 - pressKey: Home
 

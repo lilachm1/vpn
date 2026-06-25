@@ -34,7 +34,6 @@ if "%START%"=="9d" goto :batch9d
 if "%START%"=="9e" goto :batch9e
 if "%START%"=="10" goto :batch10
 if "%START%"=="11" goto :batch11
-if "%START%"=="12" goto :batch12
 goto :batch1
 
 :batch1
@@ -130,11 +129,6 @@ if "%END%"=="10" goto :done
 :batch11
 echo [11] Test 11: No Internet Main Screen...
 call "%PROJECT_DIR%\batch_11_test_11.bat"
-if "%END%"=="11" goto :done
-
-:batch12
-echo [12] Test 12: No Internet Sites Screen...
-call "%PROJECT_DIR%\batch_12_test_12.bat"
 
 :done
 echo.
