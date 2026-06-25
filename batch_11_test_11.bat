@@ -12,18 +12,8 @@ SET "LOG_BASE=C:\Users\LilachMor\.maestro\tests"
 adb shell pm clear com.unplugged.vpn
 adb forward tcp:7001 tcp:7001
 
-REM Enable airplane mode before test
-adb shell settings put global airplane_mode_on 1
-adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
-timeout /t 3 /nobreak >nul
-
 call maestro test "%YAML_FILE%"
 SET "TEST_EXIT=%ERRORLEVEL%"
-
-REM Always disable airplane mode after test
-adb shell settings put global airplane_mode_on 0
-adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false
-timeout /t 3 /nobreak >nul
 
 IF "%TEST_EXIT%"=="0" (
     echo PASSED  Test 11 - No Internet Main Screen >> "%REPORT_FILE%"
